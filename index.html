@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A Surprise for Buyka ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="noise"></div>
+    <div id="hearts-layer" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <section class="card" id="card">
+        <header class="header">
+          <h1>Hey Buyka...</h1>
+        </header>
+
+        <div class="content">
+          <p>
+            Getting to know you bit by bit over these past months has felt meaningful in a way that’s hard to put into words.
+            I really admire the depth of care you bring to people and the thoughtfulness you carry in everything you do.
+            It shows in how you talk about the people in your life, your family, your students, your coworkers, and in the way you pay attention to the world around you.
+            I’m glad our paths crossed, and that we get to share this time together.
+          </p>
+
+          <p>
+            Do you ever wonder, if memories could be canned, would they have expiry dates?
+            If they do, I hope they last for centuries. Happy Valentine’s.
+          </p>
+
+          <h2>Will you be my Valentine?</h2>
+
+          <div class="btn-row" role="group" aria-label="Valentine question">
+            <button id="yesBtn" class="btn btn-yes" type="button">YES! ❤️</button>
+            <button id="noBtn" class="btn btn-no" type="button">No</button>
+          </div>
+
+          <div class="footer">
+            <span>Made with ❤️ by Manlai</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-hidden" id="surprise">
+        <header class="header">
+          <h1>A Surprise Awaits</h1>
+        </header>
+
+        <div class="content">
+          <p class="muted">Tap below to reveal a special surprise just for you.</p>
+
+          <button id="playBtn" class="btn btn-yes btn-wide" type="button">
+            Play the Surprise
+          </button>
+
+          <div id="surpriseBox" class="surprise-box" hidden>
+            <p class="surprise-title">💝</p>
+            <p class="muted">
+              Put your surprise here (a note, a link, a video embed, a playlist, anything).
+            </p>
+
+            <!-- Example: replace this with your own YouTube / Spotify embed -->
+            <!--
+            <div class="embed">
+              <iframe
+                src="https://www.youtube.com/embed/VIDEO_ID"
+                title="Surprise"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            -->
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

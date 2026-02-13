@@ -1,0 +1,233 @@
+:root{
+  --bg1:#ff4d8d;
+  --bg2:#7c3aed;
+  --bg3:#0ea5e9;
+
+  --card: rgba(255,255,255,.92);
+  --text:#0b1020;
+  --muted:#5a6072;
+
+  --shadow: 0 20px 60px rgba(0,0,0,.25);
+  --radius: 28px;
+
+  --yes1:#ff4d8d;
+  --yes2:#ff7a59;
+
+  --no1:#111827;
+  --no2:#374151;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+.bg{
+  min-height:100%;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 16px;
+
+  background:
+    radial-gradient(1200px 600px at 15% 15%, rgba(255,255,255,.25), transparent 60%),
+    radial-gradient(1000px 600px at 85% 10%, rgba(255,255,255,.18), transparent 55%),
+    radial-gradient(900px 700px at 50% 90%, rgba(255,255,255,.16), transparent 60%),
+    linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+}
+
+.noise{
+  pointer-events:none;
+  position:absolute; inset:0;
+  opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+#hearts-layer{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.wrap{
+  width:min(720px, 100%);
+  display:grid;
+  gap:18px;
+  place-items:center;
+  z-index:1;
+}
+
+.card{
+  width:100%;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.55);
+  overflow:hidden;
+  backdrop-filter: blur(10px);
+}
+
+.header{
+  padding:22px 22px 0 22px;
+}
+.header h1{
+  margin:0;
+  font-size: clamp(26px, 4.3vw, 40px);
+  letter-spacing:-.03em;
+}
+
+.content{
+  padding:14px 22px 22px 22px;
+}
+
+p{
+  margin: 10px 0 0;
+  line-height:1.6;
+  font-size: 16px;
+}
+.muted{ color:var(--muted); }
+
+h2{
+  margin: 18px 0 10px;
+  font-size: 22px;
+  letter-spacing:-.02em;
+}
+
+.btn-row{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding-top:10px;
+  min-height:72px;
+}
+
+.btn{
+  border:0;
+  border-radius:999px;
+  padding:12px 16px;
+  font-weight:800;
+  font-size: 16px;
+  cursor:pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+  transform: translateZ(0);
+  transition: transform .12s ease, filter .12s ease;
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active{
+  transform: scale(.98);
+}
+
+.btn-yes{
+  background: linear-gradient(135deg, var(--yes1), var(--yes2));
+  color: white;
+}
+
+.btn-no{
+  background: linear-gradient(135deg, var(--no1), var(--no2));
+  color: white;
+  position:relative; /* will be turned into absolute by JS when it starts running away */
+  transition: left .28s cubic-bezier(.2,.8,.2,1), top .28s cubic-bezier(.2,.8,.2,1), transform .12s ease, filter .12s ease;
+}
+
+.btn-wide{ width:100%; }
+
+.footer{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid rgba(15,23,42,.10);
+  display:flex;
+  justify-content:center;
+  font-size:14px;
+  color: rgba(15,23,42,.72);
+}
+
+.link{
+  color: rgba(15,23,42,.75);
+  text-decoration:none;
+  font-weight:600;
+}
+.link:hover{ text-decoration:underline; }
+
+.card-hidden{
+  display:none;
+}
+
+.surprise-box{
+  margin-top:14px;
+  padding:14px;
+  border-radius:18px;
+  background: rgba(255,255,255,.7);
+  border:1px solid rgba(15,23,42,.10);
+}
+
+.surprise-title{
+  font-size:34px;
+  margin: 0 0 6px;
+  text-align:center;
+}
+
+.embed{
+  margin-top:12px;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(15,23,42,.12);
+}
+.embed iframe{
+  width:100%;
+  height:320px;
+  display:block;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:18px;
+  opacity:.9;
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.18));
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  from{
+    transform: translate3d(var(--x, 0px), 0, 0) scale(var(--s, 1));
+    opacity: 0;
+  }
+  10%{ opacity:.85; }
+  to{
+    transform: translate3d(var(--x, 0px), -110vh, 0) scale(var(--s, 1));
+    opacity: 0;
+  }
+}
+
+/* Confetti-ish burst */
+.pop{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:999;
+}
+.piece{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:10px;
+  height:10px;
+  border-radius:4px;
+  opacity:.9;
+  animation: explode 900ms ease-out forwards;
+}
+@keyframes explode{
+  from{ transform: translate(-50%,-50%) scale(1); opacity:1; }
+  to{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(540deg) scale(.6); opacity:0; }
+}
